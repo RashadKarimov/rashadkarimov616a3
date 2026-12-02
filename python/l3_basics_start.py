@@ -57,6 +57,68 @@ print(numbers[number - 1])
 print("=== Kərpic 6 ===")   # Lüğət (dict)
 # TODO: row = {...}, row["region"]
 
+
+
+#MƏSULİYYƏTSİZ AMMA GÖRÜNDÜYÜNDƏN ÇOX AĞILLI TƏLƏBƏNİN QİYMƏTLƏNDİRMƏ TAPŞIRIĞI ⬇️:
+parts = input().split()
+
+def level(v):
+    if v < -105:
+        return "zəif"
+    elif v < -95:
+        return "orta"
+    else:
+        return "yaxşı"
+
+# Addım 1 
+values = []
+missing = 0
+for p in parts:
+    if p == "NA":
+        missing += 1
+    else:
+        values.append(float(p))
+
+print("Ölçmə:", len(values))
+print("Boş:", missing)
+
+# Addım 2 
+print("Min:", min(values))
+print("Max:", max(values))
+print("Orta qiymət:", round(sum(values) / len(values), 1))
+
+# Addım 3 
+for v in values:
+    print(v, "→", level(v))
+
+# Addım 4 
+counts = {"zəif": 0, "orta": 0, "yaxşı": 0}
+for v in values:
+    s = level(v)
+    counts[s] = counts[s] + 1
+print(counts)
+
+# Addım 5 
+share = round(counts["zəif"] / len(values) * 100, 1)
+print("Zəif payı:", share, "%")
+if share >= 30:
+    print("briqadanı göndər")
+elif share >= 10:
+    print("müşahidədə saxla")
+else:
+    print("stansiya normaldır")
+
+# Addım 6 
+current = 0
+best = 0
+for v in values:
+    if level(v) == "zəif":
+        current += 1
+        if current > best:
+            best = current
+    else:
+        current = 0
+print("Ən uzun zəif seriya:", best)
 print("=== Kərpic 7 ===")   # Dövr (for) və şərt (if / else)
 # TODO: zəif ölçmələri saymaq
 
